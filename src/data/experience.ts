@@ -1,7 +1,7 @@
 /**
  * ──────────────────────────────────────────────────────────────
  * EXPERIENCE — rendered as a scroll-linked timeline.
- * [REPLACE_WITH_REAL_DATA] Placeholder roles. Replace with real ones.
+ * Current role first.
  * ──────────────────────────────────────────────────────────────
  */
 export interface Experience {
@@ -12,41 +12,30 @@ export interface Experience {
   location: string
   description: string
   technologies: string[]
-  type: 'internship' | 'independent' | 'full-time'
+  type: 'internship' | 'independent' | 'freelance' | 'full-time'
 }
 
 export const experience: Experience[] = [
   {
     id: 'proplegit-2026',
-    period: '2026',
-    role: 'Software Engineering Intern',
+    period: '2026 — Present',
+    role: 'Full-Stack Developer',
     company: 'Proplegit Global Pvt. Ltd.',
     location: 'Ahmedabad, India',
     description:
-      'Worked on modern web applications, frontend interfaces, backend workflows and real-world software development practices.',
-    technologies: ['Angular', 'JavaScript', 'TypeScript', 'APIs'],
-    type: 'internship',
+      'Building and maintaining production web applications end to end: frontend interfaces, backend workflows and APIs, following real-world software development practices.',
+    technologies: ['Angular', 'TypeScript', 'JavaScript', 'REST APIs', 'Node.js'],
+    type: 'full-time',
   },
   {
-    id: 'studio-2025',
-    period: '2025',
-    role: 'Frontend Development Intern',
-    company: 'Digital Product Studio',
-    location: 'Ahmedabad, India',
-    description:
-      'Contributed to responsive interfaces and frontend components while learning modern development workflows.',
-    technologies: ['React', 'HTML', 'CSS', 'JavaScript', 'Git'],
-    type: 'internship',
-  },
-  {
-    id: 'independent-2024',
+    id: 'freelance-2024',
     period: '2024 — Present',
-    role: 'Independent Developer',
-    company: 'Personal projects',
+    role: 'Freelance Full-Stack Developer',
+    company: 'Client & personal projects',
     location: 'Remote',
     description:
-      'Building personal projects across web development, backend systems, databases and machine learning.',
-    technologies: ['Java', 'Spring Boot', 'Node.js', 'React', 'Python', 'SQL'],
-    type: 'independent',
+      'Designing and shipping full-stack products end to end for clients and myself — including a finance tracker with JWT auth and Excel export, an ML-powered price prediction platform, and a university management system.',
+    technologies: ['React', 'Node.js', 'Express', 'Python', 'Django', 'MongoDB', 'Scikit-learn'],
+    type: 'freelance',
   },
 ]

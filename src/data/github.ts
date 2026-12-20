@@ -1,11 +1,7 @@
-import { seededRandom } from '@/lib/utils'
-
 /**
  * ──────────────────────────────────────────────────────────────
- * GITHUB — demo data for the "Built in public" section.
- * ⚠ DEMO / PLACEHOLDER DATA generated deterministically. Not real activity.
- * [REPLACE_WITH_REAL_DATA] Replace `repos` and (optionally) fetch the real
- * contribution calendar from the GitHub GraphQL API.
+ * GITHUB — real public repositories and language share for
+ * github.com/chiragtilvani (snapshot taken Dec 2026 from the GitHub API).
  * ──────────────────────────────────────────────────────────────
  */
 export interface Repo {
@@ -19,99 +15,76 @@ export interface Repo {
   url: string
 }
 
+export const GITHUB_USER = 'chiragtilvani'
+
 export const repos: Repo[] = [
   {
-    name: 'finflow',
-    description: 'Personal finance dashboard with insights and category analytics.',
-    language: 'TypeScript',
-    languageColor: '#3178c6',
-    stars: 24,
-    forks: 6,
-    updated: 'Updated 3 days ago',
-    url: 'https://github.com/chiragtilwani/finflow',
+    name: 'finance-tracker-',
+    description: 'Full-stack finance tracker with JWT login, income/expense CRUD and Excel export.',
+    language: 'JavaScript',
+    languageColor: '#f1e05a',
+    stars: 1,
+    forks: 0,
+    updated: 'Dec 2025',
+    url: 'https://github.com/chiragtilvani/finance-tracker-',
   },
   {
-    name: 'marketnest',
-    description: 'Multi-vendor marketplace: Angular + ASP.NET Core + SQL Server.',
-    language: 'C#',
-    languageColor: '#178600',
-    stars: 18,
-    forks: 4,
-    updated: 'Updated last week',
-    url: 'https://github.com/chiragtilwani/marketnest',
+    name: 'configly',
+    description: 'TechPrice: React + Python app predicting device prices with Linear Regression.',
+    language: 'JavaScript',
+    languageColor: '#f1e05a',
+    stars: 1,
+    forks: 0,
+    updated: 'Nov 2025',
+    url: 'https://github.com/chiragtilvani/configly',
   },
   {
-    name: 'techprice',
-    description: 'ML pipeline predicting tech product prices with scikit-learn.',
+    name: 'university-management',
+    description: 'Django + MongoDB platform to manage students, teachers, courses and attendance.',
     language: 'Python',
     languageColor: '#3572A5',
-    stars: 31,
-    forks: 9,
-    updated: 'Updated 2 weeks ago',
-    url: 'https://github.com/chiragtilwani/techprice',
+    stars: 0,
+    forks: 0,
+    updated: 'Sep 2025',
+    url: 'https://github.com/chiragtilvani/university-management',
   },
   {
-    name: 'devboard',
-    description: 'Developer collaboration workspace built with Next.js and Prisma.',
+    name: 'Portfolio',
+    description: 'This portfolio: React, TypeScript, Three.js and Motion.',
     language: 'TypeScript',
     languageColor: '#3178c6',
-    stars: 12,
-    forks: 2,
-    updated: 'Updated yesterday',
-    url: 'https://github.com/chiragtilwani/devboard',
+    stars: 0,
+    forks: 0,
+    updated: 'Oct 2026',
+    url: 'https://github.com/chiragtilvani/Portfolio',
   },
   {
-    name: 'spring-api-starter',
-    description: 'Opinionated Spring Boot REST starter with JWT auth and JPA.',
-    language: 'Java',
-    languageColor: '#b07219',
-    stars: 15,
-    forks: 5,
-    updated: 'Updated last month',
-    url: 'https://github.com/chiragtilwani/spring-api-starter',
+    name: 'User-Management-API-DotNet',
+    description: 'User management REST API built with C# and .NET.',
+    language: 'C#',
+    languageColor: '#178600',
+    stars: 0,
+    forks: 0,
+    updated: 'Mar 2026',
+    url: 'https://github.com/chiragtilvani/User-Management-API-DotNet',
   },
   {
-    name: 'dsa-playground',
-    description: 'Data structures & algorithms practice with explanations.',
-    language: 'Java',
-    languageColor: '#b07219',
-    stars: 9,
-    forks: 1,
-    updated: 'Updated 3 weeks ago',
-    url: 'https://github.com/chiragtilwani/dsa-playground',
+    name: 'grocery_app',
+    description: 'Grocery shopping web app built with JavaScript.',
+    language: 'JavaScript',
+    languageColor: '#f1e05a',
+    stars: 0,
+    forks: 0,
+    updated: 'Aug 2025',
+    url: 'https://github.com/chiragtilvani/grocery_app',
   },
 ]
 
+/** Share of code by bytes across all public repositories. */
 export const languageShare: { name: string; percent: number; color: string }[] = [
-  { name: 'TypeScript', percent: 34, color: '#3178c6' },
-  { name: 'Java', percent: 28, color: '#b07219' },
-  { name: 'Python', percent: 14, color: '#3572A5' },
-  { name: 'JavaScript', percent: 12, color: '#f1e05a' },
-  { name: 'C#', percent: 7, color: '#178600' },
-  { name: 'Other', percent: 5, color: '#8a8a8a' },
+  { name: 'JavaScript', percent: 37, color: '#f1e05a' },
+  { name: 'TypeScript', percent: 30, color: '#3178c6' },
+  { name: 'HTML', percent: 22, color: '#e34c26' },
+  { name: 'Python', percent: 8, color: '#3572A5' },
+  { name: 'Other', percent: 3, color: '#8a8a8a' },
 ]
-
-/** 52 weeks × 7 days of demo contribution intensity (0–4). Deterministic. */
-export function generateContributions(seed = 2026): number[][] {
-  const rand = seededRandom(seed)
-  const weeks: number[][] = []
-  for (let w = 0; w < 52; w++) {
-    const week: number[] = []
-    // Seasonal ramp: more activity in recent months
-    const season = 0.35 + 0.65 * (w / 52)
-    for (let d = 0; d < 7; d++) {
-      const weekend = d === 0 || d === 6 ? 0.55 : 1
-      const r = rand() * season * weekend
-      let v = 0
-      if (r > 0.18) v = 1
-      if (r > 0.38) v = 2
-      if (r > 0.58) v = 3
-      if (r > 0.78) v = 4
-      week.push(v)
-    }
-    weeks.push(week)
-  }
-  return weeks
-}
-
-export const GITHUB_DATA_IS_PLACEHOLDER = true

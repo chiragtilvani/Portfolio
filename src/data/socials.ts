@@ -1,7 +1,6 @@
 /**
  * ──────────────────────────────────────────────────────────────
  * SOCIAL LINKS — single source of truth for every link on the site.
- * [REPLACE_WITH_REAL_DATA] Update the URLs below.
  * ──────────────────────────────────────────────────────────────
  */
 export interface SocialLink {
@@ -16,20 +15,20 @@ export const socials: SocialLink[] = [
   {
     id: 'github',
     label: 'GitHub',
-    handle: '@chiragtilwani',
-    href: 'https://github.com/chiragtilwani',
+    handle: '@chiragtilvani',
+    href: 'https://github.com/chiragtilvani',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: '/in/chiragtilwani',
-    href: 'https://www.linkedin.com/in/chiragtilwani',
+    handle: '/in/chirag-tilwani',
+    href: 'https://www.linkedin.com/in/chirag-tilwani-994981317',
   },
   {
     id: 'email',
     label: 'Email',
-    handle: 'chirag@example.com', // [REPLACE_WITH_REAL_DATA]
-    href: 'mailto:chirag@example.com',
+    handle: 'chiragtilwani06@gmail.com',
+    href: 'mailto:chiragtilwani06@gmail.com',
   },
 ]
 

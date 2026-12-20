@@ -117,7 +117,7 @@ export function Education() {
           {/* coursework */}
           <Reveal className="col-span-12 lg:col-span-5" delay={0.1} y={30}>
             <div className="h-full rounded-3xl border border-white/[0.08] p-7 sm:p-10">
-              <span className="label">Relevant coursework</span>
+              <span className="label">Courses</span>
               <Stagger className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1" stagger={0.06}>
                 {education.coursework.map((c, i) => (
                   <motion.div

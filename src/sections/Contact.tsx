@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Check, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/BrandIcons'
-import { socials } from '@/data/socials'
+import { socials, socialById } from '@/data/socials'
 import { profile } from '@/data/profile'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Reveal } from '@/components/ui/Reveal'
@@ -30,9 +30,12 @@ export function Contact() {
     if (message.length < 10) next.message = 'Tell me a little more (10+ characters).'
     setErrors(next)
     if (Object.keys(next).length) return
-    // Demo submission – no backend. [REPLACE_WITH_REAL_DATA] wire to Formspree / EmailJS / your API.
+    // No backend: hand the message to the visitor's email app, addressed to Chirag.
     setStatus('sending')
-    setTimeout(() => setStatus('sent'), 900)
+    const subject = encodeURIComponent(`Project enquiry from ${name}`)
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
+    window.location.href = `${socialById.email.href}?subject=${subject}&body=${body}`
+    setTimeout(() => setStatus('sent'), 600)
   }
 
   return (
@@ -50,7 +53,7 @@ export function Contact() {
                   <span className="text-gradient">Let&apos;s build it.</span>
                 </span>
               }
-              subtitle="Whether it's a product, an experiment, or something completely unexpected — I'd love to hear about it."
+              subtitle="Need a website, web app or API built? Tell me about your project — I take on freelance work for clients and I'll reply with next steps."
               className="mb-10"
             />
             <Reveal delay={0.2}>
@@ -102,8 +105,8 @@ export function Contact() {
                     <span className="flex h-14 w-14 items-center justify-center rounded-full border border-success/40 bg-success/10 text-success">
                       <Check size={22} />
                     </span>
-                    <h3 className="mt-6 text-3xl font-medium tracking-tight text-fg">Message received.</h3>
-                    <p className="mt-2 text-muted">I&apos;ll get back to you soon.</p>
+                    <h3 className="mt-6 text-3xl font-medium tracking-tight text-fg">Almost there.</h3>
+                    <p className="mt-2 text-muted">Your email app should open with the message ready to send.</p>
                     <button onClick={() => setStatus('idle')} data-cursor="hover" className="link-underline mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-muted hover:text-fg">
                       Send another
                     </button>
@@ -121,10 +124,10 @@ export function Contact() {
                   >
                     <Field id="name" label="Name" error={errors.name} autoComplete="name" placeholder="Your name" />
                     <Field id="email" label="Email" type="email" error={errors.email} autoComplete="email" placeholder="you@example.com" />
-                    <Field id="message" label="Message" textarea error={errors.message} placeholder="Tell me about the idea…" />
+                    <Field id="message" label="Message" textarea error={errors.message} placeholder="Tell me about your project, timeline and budget…" />
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                       <p id="form-note" className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-2">
-                        Demo form · no data is sent
+                        Opens your email app
                       </p>
                       <Button type="submit" size="lg" disabled={status === 'sending'}>
                         {status === 'sending' ? 'Sending…' : 'Send Message'}

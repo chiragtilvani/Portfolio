@@ -1,4 +1,4 @@
-# Chirag Tilwani — Portfolio
+# Chirag Tilvani — Portfolio
 
 A premium, interactive 3D developer portfolio built with React, TypeScript, Vite, Tailwind CSS v4, Three.js / React Three Fiber and Motion.
 
@@ -105,7 +105,7 @@ Search the codebase for **`[REPLACE_WITH_REAL_DATA]`** to find every placeholder
 - [ ] **GitHub activity** — `src/data/github.ts`: repos, language share, and `generateContributions()` (replace with real data from the GitHub GraphQL API if you like). Set `GITHUB_DATA_IS_PLACEHOLDER = false` to hide the "Demo data" badge.
 - [ ] **Contact form** — `sections/Contact.tsx` currently simulates submission. Wire `onSubmit` to Formspree, EmailJS, or your own endpoint.
 - [ ] **Contact information / location** — `src/data/profile.ts` (`location`, `coordinates`, `timezone`, `availability`).
-- [ ] **Domain** — replace `https://chiragtilwani.dev/` in `index.html` (canonical, OG, JSON-LD) and `public/robots.txt`.
+- [ ] **Domain** — replace `https://portfolio-lac-alpha-3r182fh5uq.vercel.app/` in `index.html` (canonical, OG, JSON-LD) and `public/robots.txt`.
 - [ ] **OG image** — replace `public/og-image.svg` with a 1200×630 PNG/JPG and update the meta tags.
 - [ ] **Hero copy** — `src/data/profile.ts` → `hero` (an alternative headline "Code. Design. Experience." is included).
 - [ ] **Terminal** — `src/data/terminal.ts` commands and outputs.
@@ -118,4 +118,4 @@ Static output in `dist/`. Deploy to Vercel, Netlify, Cloudflare Pages or GitHub 
 
 ---
 
-Designed & built with curiosity. © Chirag Tilwani
+Designed & built with curiosity. © Chirag Tilvani

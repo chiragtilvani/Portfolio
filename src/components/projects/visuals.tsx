@@ -67,7 +67,7 @@ function Finance({ mode }: { mode: 'card' | 'full' }) {
   const bars = [38, 52, 44, 68, 58, 80, 64, 90, 72, 86, 95, 78]
   return (
     <div className="flex h-full flex-col">
-      <Chrome title="finflow.app / overview" />
+      <Chrome title="finance-tracker / dashboard" />
       <div className="flex min-h-0 flex-1">
         <aside className="hidden w-10 flex-col items-center gap-3 border-r border-white/[0.07] py-3 sm:flex">
           <span className="h-5 w-5 rounded-md bg-[var(--accent)]/80" />
@@ -203,7 +203,7 @@ function Prediction({ mode }: { mode: 'card' | 'full' }) {
   })
   return (
     <div className="flex h-full flex-col">
-      <Chrome title="techprice · model: gradient-boosting v3" />
+      <Chrome title="techprice · model: linear-regression" />
       <div className="grid min-h-0 flex-1 grid-cols-3 gap-2.5 p-3">
         <Card className="col-span-2 relative overflow-hidden">
           <svg viewBox="0 0 320 180" className="h-full w-full">
@@ -234,16 +234,16 @@ function Prediction({ mode }: { mode: 'card' | 'full' }) {
           <Card>
             <span className="font-mono text-[7.5px] uppercase tracking-[0.15em] text-muted-2">Predicted</span>
             <div className="mt-1 text-[14px] font-medium tracking-tight text-fg sm:text-base">₹68,400</div>
-            <span className="font-mono text-[8px] text-[var(--accent)]">± 3.1% · R² 0.91</span>
+            <span className="font-mono text-[8px] text-[var(--accent)]">sample estimate</span>
           </Card>
           <Card className="flex-1">
-            <span className="font-mono text-[7.5px] uppercase tracking-[0.15em] text-muted-2">Feature importance</span>
+            <span className="font-mono text-[7.5px] uppercase tracking-[0.15em] text-muted-2">Spec weight</span>
             <div className="mt-2 space-y-1.5">
               {[
-                ['GPU tier', 92],
+                ['Processor', 92],
                 ['RAM', 71],
-                ['Brand', 48],
-                ['Age', 36],
+                ['Storage', 48],
+                ['Display', 36],
               ]
                 .slice(0, mode === 'full' ? 4 : 3)
                 .map(([l, v]) => (
@@ -278,13 +278,13 @@ function Campus({ mode }: { mode: 'card' | 'full' }) {
   }
   return (
     <div className="flex h-full flex-col">
-      <Chrome title="campushub / admin / dashboard" />
+      <Chrome title="university-management / admin" />
       <div className="grid min-h-0 flex-1 grid-cols-3 gap-2.5 p-3">
         <div className="col-span-2 flex flex-col gap-2">
           <div className="grid grid-cols-3 gap-2">
             {[
               ['Students', '2,340'],
-              ['Faculty', '148'],
+              ['Teachers', '148'],
               ['Courses', '96'],
             ].map(([l, v]) => (
               <Card key={l}>

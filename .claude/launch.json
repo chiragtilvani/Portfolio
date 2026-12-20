@@ -5,7 +5,7 @@
       "name": "portfolio-dev",
       "runtimeExecutable": "cmd.exe",
       "runtimeArgs": ["/c", "D:\\Portfolio\\scripts\\dev.cmd"],
-      "port": 5173
+      "port": 5174
     }
   ]
 }

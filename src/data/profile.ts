@@ -5,22 +5,22 @@
  * ──────────────────────────────────────────────────────────────
  */
 export const profile = {
-  name: 'Chirag Tilwani',
+  name: 'Chirag Tilvani',
   shortName: 'CHIRAG.T',
   firstName: 'Chirag',
-  title: 'Full-Stack Developer & Creative Technologist',
-  secondaryTitle: 'Computer Science Engineer | Full-Stack Developer | Software Engineer',
+  title: 'Full-Stack Developer · Freelancer',
+  secondaryTitle: 'B.E. Computer Science & Technology | Full-Stack Developer | Machine Learning',
   location: 'Ahmedabad, Gujarat, India',
   coordinates: '23.0225° N, 72.5714° E',
   timezone: 'IST (UTC+5:30)',
-  availability: 'Available for internships & projects',
+  availability: 'Available for freelance projects',
   handle: 'chirag@developer',
 
   hero: {
     headline: 'I build digital experiences that feel alive.',
     altHeadline: 'Code. Design. Experience.',
     subcopy:
-      "I'm Chirag Tilwani — a Computer Science Engineer and Full-Stack Developer focused on building scalable applications, thoughtful interfaces and interactive digital experiences.",
+      "I'm Chirag Tilvani — a Full-Stack Developer at Proplegit and a freelancer. I build fast, reliable web apps for clients with React, Node.js and Django, from first idea to launch.",
     primaryCta: 'Explore My Work',
     secondaryCta: "Let's Connect",
     scrollHint: 'Scroll to explore',
@@ -29,14 +29,14 @@ export const profile = {
   about: {
     heading: 'More than just code.',
     paragraphs: [
-      "I'm a Computer Science Engineering student who enjoys turning ideas into practical digital products. My interests sit at the intersection of software engineering, frontend development, backend systems and visual design.",
-      'I enjoy understanding how things work, breaking complex problems into smaller systems, and building interfaces that are both functional and enjoyable to use.',
+      "I'm a Full-Stack Developer at Proplegit Global Pvt. Ltd. in Ahmedabad, and I take on freelance projects for clients. I turn ideas into practical, full-stack products — from secure REST APIs and databases to clean React interfaces.",
+      "I've built a finance tracker with JWT login and Excel export, an ML-powered device price predictor using Linear Regression, and a university management platform. I work across Java, Python and JavaScript, and I'm also completing my B.E. in Computer Science & Technology at LJ University (CPI 8.00).",
     ],
     facts: [
       { label: 'Based in', value: 'Ahmedabad, IN' },
-      { label: 'Focus', value: 'Full-Stack Development' },
-      { label: 'Studying', value: 'B.Tech CSE · 2023 — 2027' },
-      { label: 'Currently', value: 'Open to internships' },
+      { label: 'Working at', value: 'Proplegit · Full-Stack' },
+      { label: 'Freelance', value: 'Open for client projects' },
+      { label: 'Studying', value: 'B.E. CST · LJ University' },
     ],
   },
 

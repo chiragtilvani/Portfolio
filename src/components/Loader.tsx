@@ -78,7 +78,7 @@ export function Loader({ onDone }: LoaderProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
             >
-              Creative Developer
+              Full-Stack Developer
             </motion.span>
             <motion.span
               className="mt-6 font-mono text-[10px] uppercase tracking-[0.28em] text-muted-2"

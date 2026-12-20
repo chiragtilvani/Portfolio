@@ -20,8 +20,8 @@ export function Experience() {
         <SectionHeader
           index="04"
           label="Experience"
-          title={<span id="experience-heading">Where I&apos;ve been learning.</span>}
-          subtitle="Internships and independent work so far. Early-career, hands-on, and growing."
+          title={<span id="experience-heading">Where I build.</span>}
+          subtitle="Building production software at work, and shipping freelance projects for clients."
         />
 
         <ol ref={ref} className="relative" role="list">
@@ -62,7 +62,7 @@ export function Experience() {
                 >
                   <span className="font-mono text-[clamp(1.8rem,4vw,3rem)] leading-none tracking-[-0.04em] text-fg/90">{item.period}</span>
                   <span className="mt-2 hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-2 md:flex md:justify-end [li:nth-child(even)_&]:md:justify-start">
-                    {item.type === 'internship' ? <Briefcase size={11} /> : <Code2 size={11} />}
+                    {item.type === 'internship' || item.type === 'full-time' ? <Briefcase size={11} /> : <Code2 size={11} />}
                     {item.type}
                   </span>
                 </motion.div>

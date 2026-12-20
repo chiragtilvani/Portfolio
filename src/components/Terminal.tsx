@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { terminalCommands, terminalScript } from '@/data/terminal'
+import { helpLines, terminalCommands, terminalScript, terminalShortcuts } from '@/data/terminal'
 import { socials } from '@/data/socials'
 import { profile } from '@/data/profile'
 import { EASTER_EGG_PHRASE } from '@/lib/constants'
@@ -13,7 +13,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /**
  * Interactive developer terminal. Auto-plays a short script when it enters
- * the viewport, then accepts real input.
+ * the viewport, then accepts real input. Pressing a digit (with an empty
+ * prompt) or clicking a shortcut chip runs the matching numbered command.
  */
 export function Terminal({ className }: { className?: string }) {
   const { ref, inView } = useInViewOnce<HTMLDivElement>()
@@ -29,8 +30,10 @@ export function Terminal({ className }: { className?: string }) {
   const started = useRef(false)
 
   const run = useCallback((raw: string): Line[] => {
-    const cmd = raw.trim().toLowerCase()
+    let cmd = raw.trim().toLowerCase()
     if (!cmd) return []
+    cmd = terminalShortcuts.find((c) => c.key === cmd)?.cmd ?? cmd
+    if (cmd === 'help') return helpLines.map((text) => ({ kind: 'out', text }))
     if (cmd === 'clear') return [{ kind: 'out', text: '\u0000clear' }]
     if (cmd === EASTER_EGG_PHRASE) {
       window.dispatchEvent(new Event('easter-egg'))
@@ -98,10 +101,9 @@ export function Terminal({ className }: { className?: string }) {
     if (el) el.scrollTop = el.scrollHeight
   }, [lines, typing, input])
 
-  const submit = () => {
-    const value = input
+  const execute = (value: string) => {
     const out = run(value)
-    setHistory((h) => [value, ...h].slice(0, 20))
+    if (value.trim()) setHistory((h) => [value, ...h].slice(0, 20))
     setHistIdx(-1)
     setInput('')
     if (out[0]?.text === '\u0000clear') {
@@ -109,6 +111,37 @@ export function Terminal({ className }: { className?: string }) {
       return
     }
     setLines((prev) => [...prev, { kind: 'cmd', text: value }, ...out])
+  }
+
+  // Number keys also work page-wide while the terminal is on screen, unless
+  // the visitor is typing in another field.
+  const executeRef = useRef(execute)
+  useEffect(() => {
+    executeRef.current = execute
+  })
+  useEffect(() => {
+    if (!interactive) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      const t = e.target as HTMLElement | null
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return
+      const shortcut = terminalShortcuts.find((c) => c.key === e.key)
+      const el = ref.current
+      if (!shortcut || !el) return
+      const r = el.getBoundingClientRect()
+      const visible = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)
+      if (visible < r.height / 2) return
+      e.preventDefault()
+      executeRef.current(shortcut.cmd)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [interactive, ref])
+
+  const submit = () => {
+    const value = input.trim()
+    // A bare digit typed + Enter shows the real command name in the log.
+    execute(terminalShortcuts.find((c) => c.key === value)?.cmd ?? value)
   }
 
   return (
@@ -172,7 +205,11 @@ export function Terminal({ className }: { className?: string }) {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'ArrowUp') {
+                const shortcut = !input && !e.ctrlKey && !e.metaKey && !e.altKey && terminalShortcuts.find((c) => c.key === e.key)
+                if (shortcut) {
+                  e.preventDefault()
+                  execute(shortcut.cmd)
+                } else if (e.key === 'ArrowUp') {
                   e.preventDefault()
                   const next = Math.min(history.length - 1, histIdx + 1)
                   setHistIdx(next)
@@ -187,16 +224,41 @@ export function Terminal({ className }: { className?: string }) {
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              placeholder="type `help`"
+              placeholder="press 1–9, 0 for help — or type a command"
               className="flex-1 bg-transparent text-fg caret-accent outline-none placeholder:text-muted-2"
             />
           </form>
         )}
       </div>
 
+      {/* numbered shortcuts */}
+      <div
+        className="flex gap-1.5 overflow-x-auto border-t border-white/[0.08] px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="toolbar"
+        aria-label="Terminal shortcuts"
+      >
+        {terminalShortcuts.map((c) => (
+          <button
+            key={c.key}
+            type="button"
+            disabled={!interactive}
+            onClick={(e) => {
+              e.stopPropagation()
+              execute(c.cmd)
+            }}
+            data-cursor="hover"
+            aria-keyshortcuts={c.key}
+            className="flex shrink-0 items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-fg disabled:opacity-40"
+          >
+            <span className="text-accent">{c.key}</span>
+            {c.cmd}
+          </button>
+        ))}
+      </div>
+
       {/* footer */}
       <div className="flex items-center justify-between border-t border-white/[0.08] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-2">
-        <span>{interactive ? 'interactive · try `projects`' : 'running intro…'}</span>
+        <span>{interactive ? 'press a number · 0 = help' : 'running intro…'}</span>
         <span className="flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-success" /> online
         </span>

@@ -4,7 +4,7 @@
  * Add / remove entries freely. `level` is only used for node size (1-3).
  * ──────────────────────────────────────────────────────────────
  */
-export type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'Tools' | 'Concepts'
+export type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'Data & ML' | 'Tools'
 
 export interface Skill {
   name: string
@@ -21,52 +21,47 @@ export const skillCategories: { id: SkillCategory; label: string; hue: string }[
   { id: 'Frontend', label: 'Frontend', hue: '#4fc3ff' },
   { id: 'Backend', label: 'Backend', hue: '#8b7cf6' },
   { id: 'Database', label: 'Database', hue: '#34d399' },
+  { id: 'Data & ML', label: 'Data & ML', hue: '#f59e0b' },
   { id: 'Tools', label: 'Tools', hue: '#f5f5f5' },
-  { id: 'Concepts', label: 'Concepts', hue: '#f59e0b' },
 ]
 
 export const skills: Skill[] = [
   // ── Frontend
   { name: 'HTML', category: 'Frontend', role: 'Semantic structure', points: ['Accessible markup', 'SEO-friendly documents'], level: 2 },
-  { name: 'CSS', category: 'Frontend', role: 'Layout & motion', points: ['Flexbox & Grid', 'Animations & transitions', 'Responsive systems'], level: 2 },
-  { name: 'JavaScript', category: 'Frontend', role: 'Language of the web', points: ['ES2023+', 'Async patterns', 'DOM & browser APIs'], level: 3 },
-  { name: 'TypeScript', category: 'Frontend', role: 'Typed JavaScript', points: ['Strict typing', 'Generics & utility types', 'Safer refactoring'], level: 3 },
-  { name: 'React', category: 'Frontend', role: 'Component UI', points: ['Hooks & composition', 'State management', 'Performance patterns'], level: 3 },
-  { name: 'Angular', category: 'Frontend', role: 'Enterprise frontend', points: ['Components & services', 'RxJS', 'Reactive forms'], level: 3 },
-  { name: 'Next.js', category: 'Frontend', role: 'React framework', points: ['App router', 'Server components', 'API routes'], level: 2 },
-  { name: 'Tailwind CSS', category: 'Frontend', role: 'Utility styling', points: ['Design tokens', 'Rapid iteration', 'Consistent spacing'], level: 3 },
-  { name: 'Bootstrap', category: 'Frontend', role: 'UI toolkit', points: ['Grid system', 'Prebuilt components'], level: 1 },
+  { name: 'CSS', category: 'Frontend', role: 'Layout & styling', points: ['Flexbox & Grid', 'Responsive layouts', 'Animations & transitions'], level: 2 },
+  { name: 'JavaScript', category: 'Frontend', role: 'Language of the web', points: ['Modern ES syntax', 'Async / await & fetch', 'DOM & browser APIs'], level: 3 },
+  { name: 'React', category: 'Frontend', role: 'Component UI', points: ['Hooks & composition', 'State management', 'Used in Finance Tracker & TechPrice'], level: 3 },
+  { name: 'Tailwind CSS', category: 'Frontend', role: 'Utility styling', points: ['Rapid iteration', 'Consistent design tokens'], level: 2 },
 
   // ── Backend
-  { name: 'Java', category: 'Backend', role: 'Backend development', points: ['Object-oriented programming', 'Enterprise applications', 'Spring ecosystem'], level: 3 },
-  { name: 'Spring Boot', category: 'Backend', role: 'Java web framework', points: ['REST controllers', 'Dependency injection', 'JPA & security'], level: 3 },
-  { name: 'Node.js', category: 'Backend', role: 'JavaScript runtime', points: ['Event loop', 'Streams & file I/O', 'npm ecosystem'], level: 3 },
-  { name: 'Express.js', category: 'Backend', role: 'Minimal web server', points: ['Routing & middleware', 'REST endpoints'], level: 2 },
-  { name: 'Django', category: 'Backend', role: 'Python web framework', points: ['ORM & migrations', 'Admin & auth', 'MVT architecture'], level: 2 },
-  { name: 'REST APIs', category: 'Backend', role: 'Service interfaces', points: ['Resource design', 'Status codes & errors', 'Versioning'], level: 3 },
+  { name: 'Java', category: 'Backend', role: 'Object-oriented programming', points: ['Inheritance & polymorphism', 'Data structures in Java', 'Desktop apps with Swing'], level: 3 },
+  { name: 'Node.js', category: 'Backend', role: 'JavaScript runtime', points: ['Server-side JavaScript', 'npm ecosystem'], level: 3 },
+  { name: 'Express', category: 'Backend', role: 'Web server framework', points: ['Routing & middleware', 'REST endpoints'], level: 3 },
+  { name: 'Python', category: 'Backend', role: 'Backend & data', points: ['ML-powered backends', 'Scripting & automation'], level: 3 },
+  { name: 'Django', category: 'Backend', role: 'Python web framework', points: ['Views & URL routing', 'Admin & auth', 'MVT architecture'], level: 2 },
+  { name: 'REST APIs', category: 'Backend', role: 'Service interfaces', points: ['Resource design', 'JSON over HTTP', 'Status codes & errors'], level: 3 },
+  { name: 'JWT Auth', category: 'Backend', role: 'Authentication', points: ['Token-based login', 'Protected routes'], level: 2 },
+  { name: 'Java Swing', category: 'Backend', role: 'Desktop UI toolkit', points: ['Event-driven GUIs', 'Layout managers'], level: 1 },
 
   // ── Database
-  { name: 'MySQL', category: 'Database', role: 'Relational database', points: ['Schema design', 'Joins & indexing', 'JDBC integration'], level: 3 },
-  { name: 'PostgreSQL', category: 'Database', role: 'Relational database', points: ['Advanced SQL', 'Prisma / ORMs', 'Constraints & transactions'], level: 2 },
-  { name: 'MongoDB', category: 'Database', role: 'Document database', points: ['Flexible schemas', 'Aggregation pipeline', 'Mongoose'], level: 2 },
-  { name: 'SQLite', category: 'Database', role: 'Embedded database', points: ['Zero-config storage', 'Prototyping & desktop apps'], level: 2 },
+  { name: 'SQL', category: 'Database', role: 'Query language', points: ['Joins & aggregation', 'Schema design'], level: 2 },
+  { name: 'PostgreSQL', category: 'Database', role: 'Relational database', points: ['Constraints & transactions', 'Relational modelling'], level: 2 },
+  { name: 'MongoDB', category: 'Database', role: 'Document database', points: ['Flexible schemas', 'CRUD at scale', 'Used across all 3 projects'], level: 3 },
+  { name: 'NoSQL', category: 'Database', role: 'Non-relational data', points: ['Document modelling', 'Denormalisation trade-offs'], level: 2 },
+  { name: 'Supabase', category: 'Database', role: 'Backend as a service', points: ['Hosted Postgres', 'Auth & APIs'], level: 1 },
+
+  // ── Data & ML
+  { name: 'Pandas', category: 'Data & ML', role: 'Data wrangling', points: ['Cleaning & transforming', 'Exploratory analysis'], level: 3 },
+  { name: 'NumPy', category: 'Data & ML', role: 'Numerical computing', points: ['Vectorised operations', 'Array maths'], level: 2 },
+  { name: 'Scikit-learn', category: 'Data & ML', role: 'Machine learning', points: ['Linear Regression', 'Model training & evaluation'], level: 2 },
+  { name: 'EDA', category: 'Data & ML', role: 'Exploratory Data Analysis', points: ['Finding patterns in data', 'Feature understanding for ML'], level: 2 },
 
   // ── Tools
-  { name: 'Git', category: 'Tools', role: 'Version control', points: ['Branching strategies', 'Rebase & history'], level: 3 },
-  { name: 'GitHub', category: 'Tools', role: 'Collaboration', points: ['Pull requests', 'Issues & actions'], level: 3 },
-  { name: 'VS Code', category: 'Tools', role: 'Editor', points: ['Debugging', 'Extensions & snippets'], level: 2 },
-  { name: 'Postman', category: 'Tools', role: 'API testing', points: ['Collections', 'Environment variables'], level: 2 },
-  { name: 'Docker', category: 'Tools', role: 'Containers', points: ['Images & compose', 'Reproducible environments'], level: 1 },
-  { name: 'npm', category: 'Tools', role: 'Package management', points: ['Scripts', 'Dependency management'], level: 2 },
-
-  // ── Concepts
-  { name: 'Object-Oriented Programming', category: 'Concepts', role: 'Design paradigm', points: ['Encapsulation & polymorphism', 'SOLID principles'], level: 3 },
-  { name: 'Data Structures & Algorithms', category: 'Concepts', role: 'Problem solving', points: ['Complexity analysis', 'Graphs, trees, DP'], level: 3 },
-  { name: 'REST Architecture', category: 'Concepts', role: 'API style', points: ['Statelessness', 'Resource modelling'], level: 2 },
-  { name: 'Authentication', category: 'Concepts', role: 'Security', points: ['JWT & sessions', 'Role-based access'], level: 2 },
-  { name: 'API Design', category: 'Concepts', role: 'Interfaces', points: ['Consistency', 'Documentation & contracts'], level: 2 },
-  { name: 'Database Design', category: 'Concepts', role: 'Data modelling', points: ['Normalization', 'Indexing & relationships'], level: 2 },
+  { name: 'Git', category: 'Tools', role: 'Version control', points: ['Branching & merging', 'Commit history'], level: 3 },
+  { name: 'GitHub', category: 'Tools', role: 'Collaboration', points: ['Repositories', 'Pull requests'], level: 3 },
+  { name: 'VS Code', category: 'Tools', role: 'Editor', points: ['Debugging', 'Extensions'], level: 2 },
+  { name: 'Visual Studio', category: 'Tools', role: 'IDE', points: ['Project management', 'Debugging tools'], level: 2 },
 ]
 
 /** Compact list used in the hero marquee / terminal. */
-export const coreStack = ['Java', 'Spring Boot', 'Angular', 'React', 'Node.js', 'TypeScript', 'PostgreSQL', 'MongoDB', 'REST APIs']
+export const coreStack = ['Java', 'Python', 'JavaScript', 'React', 'Node.js', 'Express', 'Django', 'MongoDB', 'PostgreSQL', 'REST APIs', 'Scikit-learn']

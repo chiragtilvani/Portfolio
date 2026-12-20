@@ -1,7 +1,7 @@
 /**
  * ──────────────────────────────────────────────────────────────
- * EDUCATION
- * [REPLACE_WITH_REAL_DATA] Add institution name, CGPA, achievements.
+ * EDUCATION (from CV)
+ * `coursework` lists courses / certifications completed.
  * ──────────────────────────────────────────────────────────────
  */
 export interface Education {
@@ -16,24 +16,19 @@ export interface Education {
 }
 
 export const education: Education = {
-  degree: 'Bachelor of Technology',
-  field: 'Computer Science Engineering',
-  institution: '[REPLACE_WITH_REAL_DATA] University Name',
+  degree: 'Bachelor of Engineering',
+  field: 'Computer Science & Technology',
+  institution: 'LJ University',
   location: 'Ahmedabad, Gujarat, India',
   start: 2023,
   end: 2027,
   highlights: [
-    'Focus on software engineering, systems and web technologies',
-    'Hands-on project work alongside coursework',
-    '[REPLACE_WITH_REAL_DATA] CGPA / honours / achievements',
+    'CPI: 8.00 / 10.00',
+    'Focus on full-stack development, databases and machine learning',
+    'Hands-on projects built alongside coursework',
   ],
   coursework: [
-    { name: 'Data Structures & Algorithms', code: 'DSA' },
-    { name: 'Object-Oriented Programming', code: 'OOP' },
-    { name: 'Database Management', code: 'DBMS' },
-    { name: 'Operating Systems', code: 'OS' },
-    { name: 'Computer Networks', code: 'CN' },
-    { name: 'Web Development', code: 'WEB' },
-    { name: 'Software Engineering', code: 'SE' },
+    { name: 'Exploratory Data Analysis for Machine Learning', code: 'EDA' },
+    { name: 'Inheritance and Data Structures in Java', code: 'JAVA' },
   ],
 }

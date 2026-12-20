@@ -83,12 +83,13 @@ export function ProjectModal({ project, onClose, onNavigate, position }: Project
                       <GithubIcon size={15} /> GitHub
                     </span>
                   </Button>
-                  <Button href={project.live} target="_blank" rel="noreferrer" icon="none" magnetic={false} className="w-full">
-                    <span className="inline-flex items-center gap-2">
-                      <ExternalLink size={15} /> Live demo
-                    </span>
-                  </Button>
-                  <p className="pt-1 text-center font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted-2">Links are placeholders</p>
+                  {project.live && (
+                    <Button href={project.live} target="_blank" rel="noreferrer" icon="none" magnetic={false} className="w-full">
+                      <span className="inline-flex items-center gap-2">
+                        <ExternalLink size={15} /> Live demo
+                      </span>
+                    </Button>
+                  )}
                 </div>
               </div>
             </aside>
