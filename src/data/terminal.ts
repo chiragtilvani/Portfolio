@@ -14,7 +14,7 @@ export interface TerminalCommand {
 }
 
 export const terminalCommands: TerminalCommand[] = [
-  { key: '1', cmd: 'whoami', output: ['Chirag Tilvani — Full-Stack Developer', 'Freelancer · building products for clients'] },
+  { key: '1', cmd: 'whoami', output: ['Chirag Tilwani — Full-Stack Developer', 'Freelancer · building products for clients'] },
   {
     key: '2',
     cmd: 'status',

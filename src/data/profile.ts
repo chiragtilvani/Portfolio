@@ -5,8 +5,8 @@
  * ──────────────────────────────────────────────────────────────
  */
 export const profile = {
-  name: 'Chirag Tilvani',
-  shortName: 'CHIRAG.T',
+  name: 'Chirag Tilwani',
+  shortName: 'Chirag Tilwani',
   firstName: 'Chirag',
   title: 'Full-Stack Developer · Freelancer',
   secondaryTitle: 'B.E. Computer Science & Technology | Full-Stack Developer | Machine Learning',
@@ -20,7 +20,7 @@ export const profile = {
     headline: 'I build digital experiences that feel alive.',
     altHeadline: 'Code. Design. Experience.',
     subcopy:
-      "I'm Chirag Tilvani — a Full-Stack Developer at Proplegit and a freelancer. I help businesses grow online with websites, e-commerce stores, CRMs, admin dashboards, booking systems and custom business tools, built to launch fast and scale with you.",
+      "I'm Chirag Tilwani — a Full-Stack Developer at Proplegit and a freelancer. I help businesses grow online with websites, e-commerce stores, CRMs, admin dashboards, booking systems and custom business tools, built to launch fast and scale with you.",
     primaryCta: 'Explore My Work',
     secondaryCta: "Let's Connect",
     scrollHint: 'Scroll to explore',

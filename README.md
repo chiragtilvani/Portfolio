@@ -1,4 +1,4 @@
-# Chirag Tilvani — Portfolio
+# Chirag Tilwani — Portfolio
 
 A premium, interactive 3D developer portfolio built with React, TypeScript, Vite, Tailwind CSS v4, Three.js / React Three Fiber and Motion.
 
@@ -118,4 +118,4 @@ Static output in `dist/`. Deploy to Vercel, Netlify, Cloudflare Pages or GitHub 
 
 ---
 
-Designed & built with curiosity. © Chirag Tilvani
+Designed & built with curiosity. © Chirag Tilwani
