@@ -8,7 +8,7 @@ export function About() {
   return (
     <section id="about" className="section-pad relative" aria-labelledby="about-heading">
       <div className="container-x">
-        <div className="grid grid-cols-12 gap-x-8 gap-y-14 lg:gap-y-0">
+        <div className="grid grid-cols-12 gap-y-14 lg:gap-x-8 lg:gap-y-0">
           <div className="col-span-12 lg:col-span-6">
             <SectionHeader index="01" label="About" title={<span id="about-heading">{profile.about.heading}</span>} className="mb-10 md:mb-12" />
             <div className="space-y-6 text-base leading-relaxed text-muted md:text-lg">

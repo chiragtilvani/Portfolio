@@ -36,7 +36,7 @@ export function Experience() {
           {experience.map((item, i) => {
             const right = i % 2 === 0
             return (
-              <li key={item.id} className={cn('relative grid grid-cols-12 gap-x-6 pb-16 last:pb-0 md:pb-20', i === 0 && 'pt-2')}>
+              <li key={item.id} className={cn('relative grid grid-cols-12 pb-16 md:gap-x-6 last:pb-0 md:pb-20', i === 0 && 'pt-2')}>
                 {/* node */}
                 <motion.span
                   initial={{ scale: 0, opacity: 0 }}

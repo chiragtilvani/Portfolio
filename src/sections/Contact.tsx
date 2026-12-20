@@ -41,7 +41,7 @@ export function Contact() {
   return (
     <section id="contact" className="section-pad relative" aria-labelledby="contact-heading">
       <div className="container-x">
-        <div className="grid grid-cols-12 gap-x-8 gap-y-14">
+        <div className="grid grid-cols-12 gap-y-14 lg:gap-x-8">
           <div className="col-span-12 lg:col-span-6">
             <SectionHeader
               index="08"

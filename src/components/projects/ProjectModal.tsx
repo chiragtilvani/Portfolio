@@ -42,7 +42,7 @@ export function ProjectModal({ project, onClose, onNavigate, position }: Project
             <ProjectVisual kind={project.visual} accent={project.accent} mode="full" />
           </div>
 
-          <div className="mt-12 grid grid-cols-12 gap-x-10 gap-y-10">
+          <div className="mt-12 grid grid-cols-12 gap-y-10 lg:gap-x-10">
             <div className="col-span-12 space-y-10 lg:col-span-8">
               {SECTIONS.map((s) => (
                 <section key={s.key} aria-labelledby={`cs-${project.id}-${s.key}`}>

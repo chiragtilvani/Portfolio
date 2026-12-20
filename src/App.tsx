@@ -52,7 +52,7 @@ export default function App() {
       <Navbar visible={ready} />
       {!caps.isTouch && <CustomCursor />}
 
-      <main id="main" className="relative z-10">
+      <main id="main" className="relative z-10 overflow-x-clip">
         <Hero ready={ready} />
         <Marquee items={coreStack} />
         <About />
