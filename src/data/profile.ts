@@ -20,7 +20,7 @@ export const profile = {
     headline: 'I build digital experiences that feel alive.',
     altHeadline: 'Code. Design. Experience.',
     subcopy:
-      "I'm Chirag Tilvani — a Full-Stack Developer at Proplegit and a freelancer. I build fast, reliable web apps for clients with React, Node.js and Django, from first idea to launch.",
+      "I'm Chirag Tilvani — a Full-Stack Developer at Proplegit and a freelancer. I help businesses grow online with websites, e-commerce stores, CRMs, admin dashboards, booking systems and custom business tools, built to launch fast and scale with you.",
     primaryCta: 'Explore My Work',
     secondaryCta: "Let's Connect",
     scrollHint: 'Scroll to explore',
