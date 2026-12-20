@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="relative border-t border-white/[0.08]">
       <div className="container-x flex flex-col gap-10 py-12 md:flex-row md:items-end md:justify-between md:py-16">
         <div>
-          <span className="font-mono text-[12px] tracking-[0.22em] text-fg">{profile.shortName}</span>
+          <span className="text-base font-medium tracking-[-0.01em] text-fg">{profile.shortName}</span>
           <p className="mt-4 max-w-xs text-sm text-muted">{profile.footerLine}</p>
           <p className="mt-6 font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted-2">
             © {year} {profile.name}

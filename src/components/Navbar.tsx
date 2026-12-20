@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from '@/components/ui/BrandIcons'
 import { NAV_ITEMS } from '@/lib/constants'
 import { profile } from '@/data/profile'
 import { socials } from '@/data/socials'
@@ -61,10 +62,16 @@ export function Navbar({ visible }: { visible: boolean }) {
               go('hero')
             }}
             data-cursor="hover"
-            className="font-mono text-[12px] font-medium tracking-[0.22em] text-fg"
+            className="group flex items-center gap-2.5 text-fg"
             aria-label={`${profile.name} — back to top`}
           >
-            {profile.shortName}
+            <span
+              aria-hidden
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-accent to-violet font-mono text-[10px] font-semibold tracking-tight text-bg transition-transform duration-500 group-hover:rotate-[-8deg]"
+            >
+              CT
+            </span>
+            <span className="text-[15px] font-medium tracking-[-0.01em] sm:text-base">{profile.shortName}</span>
           </a>
 
           <ul className="hidden items-center gap-1 md:flex" role="list">
@@ -145,7 +152,7 @@ export function Navbar({ visible }: { visible: boolean }) {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-[65] flex flex-col bg-bg/95 px-6 pb-10 pt-28 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-[65] flex flex-col overflow-y-auto bg-bg/95 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 backdrop-blur-2xl sm:px-8 md:hidden"
             initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0 round 0 0 32px 32px)' }}
             animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0 round 0 0 0px 0px)' }}
             exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0 round 0 0 32px 32px)' }}
@@ -153,44 +160,94 @@ export function Navbar({ visible }: { visible: boolean }) {
             role="dialog"
             aria-label="Menu"
           >
-            <ul className="flex flex-col gap-1" role="list">
-              {NAV_ITEMS.map((item, i) => (
-                <motion.li
-                  key={item.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 12 }}
-                  transition={{ delay: 0.15 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <a
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      go(item.id)
-                    }}
-                    className="flex items-baseline justify-between border-b border-white/[0.08] py-4 text-[2.4rem] font-medium leading-none tracking-[-0.03em] text-fg"
-                  >
-                    <span>{item.label}</span>
-                    <span className="font-mono text-[11px] tracking-[0.2em] text-muted">0{i + 1}</span>
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
             <motion.div
-              className="mt-auto flex items-end justify-between"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ delay: 0.5 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.5 }}
             >
-              <div className="flex flex-col gap-2">
-                {socials.map((s) => (
-                  <a key={s.id} href={s.href} target="_blank" rel="noreferrer" className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-                    {s.label} ↗
-                  </a>
-                ))}
+              <span className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted min-[360px]:tracking-[0.2em]">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
+                </span>
+                {profile.availability}
+              </span>
+            </motion.div>
+
+            <ul className="mt-6 flex flex-col" role="list">
+              {NAV_ITEMS.map((item, i) => {
+                const isActive = active === item.id || (item.id === 'experience' && active === 'education')
+                return (
+                  <motion.li
+                    key={item.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 10 }}
+                    transition={{ delay: 0.15 + i * 0.05, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        go(item.id)
+                      }}
+                      aria-current={isActive ? 'true' : undefined}
+                      className="group flex items-center gap-4 border-b border-white/[0.08] py-3.5 sm:py-4"
+                    >
+                      <span className={cn('w-6 font-mono text-[11px] tracking-[0.1em]', isActive ? 'text-accent' : 'text-muted-2')}>0{i + 1}</span>
+                      <span
+                        className={cn(
+                          'flex-1 text-[clamp(1.5rem,7vw,2.1rem)] font-medium leading-tight tracking-[-0.025em] transition-colors',
+                          isActive ? 'text-fg' : 'text-fg/70 group-active:text-fg',
+                        )}
+                      >
+                        {item.label}
+                      </span>
+                      <ArrowUpRight size={18} className={cn('shrink-0 transition-colors', isActive ? 'text-accent' : 'text-muted-2')} />
+                    </a>
+                  </motion.li>
+                )
+              })}
+            </ul>
+
+            <motion.div
+              className="mt-auto pt-8"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ delay: 0.45, duration: 0.5 }}
+            >
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault()
+                  go('contact')
+                }}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-fg text-[15px] font-medium text-bg active:bg-white"
+              >
+                Let&apos;s Talk About Your Project
+                <ArrowUpRight size={16} />
+              </a>
+
+              <div className="mt-4 grid grid-cols-3 gap-2">
+                {socials.map((s) => {
+                  const Icon = s.id === 'github' ? GithubIcon : s.id === 'linkedin' ? LinkedinIcon : Mail
+                  return (
+                    <a
+                      key={s.id}
+                      href={s.href}
+                      target={s.id === 'email' ? undefined : '_blank'}
+                      rel="noreferrer"
+                      className="flex h-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] text-[13px] text-fg/80 active:border-accent/50 active:text-fg"
+                    >
+                      <Icon size={15} />
+                      {s.label}
+                    </a>
+                  )
+                })}
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-2">{profile.location}</span>
+
+              <p className="mt-5 text-center text-[12px] text-muted-2">{profile.location}</p>
             </motion.div>
           </motion.div>
         )}
